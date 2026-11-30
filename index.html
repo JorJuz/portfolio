@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giorgio De Francesco | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bgMain: '#0a0a0a',
+                        bgSection: '#141414',
+                        cardBg: '#111111',
+                        textLight: '#f5f5f5',
+                        textGray: '#a3a3a3',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background-color: #1a1a1a;
+        }
+        .video-container iframe, .video-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hover-underline {
+            position: relative;
+            text-decoration: none;
+        }
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: currentColor;
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        .hover-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+        @keyframes scrolldown {
+            0% { transform: translateY(-100%); }
+            50% { transform: translateY(0); }
+            100% { transform: translateY(100%); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <a href="#" class="text-lg font-semibold tracking-tight z-50 text-textLight">G. De Francesco</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-textGray">
+                <a href="#about" class="hover-underline hover:text-textLight transition-colors">Chi Sono</a>
+                <a href="#montaggio" class="hover-underline hover:text-textLight transition-colors">Montaggio</a>
+                <a href="#cortometraggi" class="hover-underline hover:text-textLight transition-colors">Corti</a>
+                <a href="#fotografia" class="hover-underline hover:text-textLight transition-colors">Fotografia</a>
+                <a href="#contatti" class="hover-underline hover:text-textLight transition-colors">Contatti</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-textLight z-50 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="fixed inset-0 bg-bgMain flex flex-col justify-center items-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300 z-40">
+            <a href="#about" class="mobile-link text-2xl font-medium text-textLight">Chi Sono</a>
+            <a href="#montaggio" class="mobile-link text-2xl font-medium text-textLight">Montaggio</a>
+            <a href="#cortometraggi" class="mobile-link text-2xl font-medium text-textLight">Cortometraggi</a>
+            <a href="#fotografia" class="mobile-link text-2xl font-medium text-textLight">Fotografia</a>
+            <a href="#contatti" class="mobile-link text-2xl font-medium text-textLight">Contatti</a>
+        </div>
+    </nav>
+
+    <section class="h-screen flex flex-col justify-center px-6 md:px-12 max-w-7xl mx-auto relative pt-20">
+        <div class="fade-in">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tighter leading-tight text-textLight mb-6">
+                Giorgio<br/>De Francesco
+            </h1>
+            <p class="text-xl md:text-2xl text-textGray font-light max-w-2xl">
+                Video Editor, Videomaker & Visual Storyteller.
+            </p>
+        </div>
+        <div class="absolute bottom-12 left-6 md:left-12 fade-in">
+            <p class="text-xs tracking-widest uppercase text-textGray mb-2">Scroll</p>
+            <div class="w-[1px] h-12 bg-gray-800 overflow-hidden relative">
+                <div class="w-full h-full bg-white absolute top-0 left-0 animate-[scrolldown_1.5s_ease-in-out_infinite]"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6 md:px-12 bg-bgSection">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+            <div class="md:col-span-4 fade-in">
+                <h2 class="text-sm tracking-widest uppercase text-textGray mb-4">01. Chi Sono</h2>
+            </div>
+            <div class="md:col-span-8 fade-in">
+                <p class="text-2xl md:text-3xl font-light leading-relaxed mb-8 text-textLight">
+                    Sono un laureato barese in <span class="font-medium text-white">Cinema, Fotografia e Audiovisivo</span> presso l'Accademia di Belle Arti di Bari.
+                    Mi occupo di montaggio video e post-produzione con una forte passione per la narrazione visiva, affiancando competenze di sound design e una solida conoscenza delle dinamiche di set.
+                </p>
+                <p class="text-lg text-textGray leading-relaxed mb-10 max-w-3xl">
+                    Ho una solida padronanza tecnica e teorica del mezzo audiovisivo. Mi occupo di montaggio, post-produzione e sound design con un approccio pulito e mirato al ritmo. Mi piacerebbe avere l'occasione giusta per mettermi alla prova.
+                </p>
+                <div class="mb-12">
+                    <h3 class="text-sm uppercase tracking-widest text-textLight font-semibold mb-6">Software & Competenze</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-textGray">DaVinci Resolve</span>
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-textGray">Premiere Pro</span>
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-textGray">After Effects</span>
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-textGray">Photoshop</span>
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-textGray">Sound Design</span>
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-textGray">Color Grading</span>
+                    </div>
+                </div>
+                <a href="#" target="_blank" class="inline-flex items-center space-x-2 text-textLight font-medium hover-underline pb-1">
+                    <span>Scarica Curriculum Vitae</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="montaggio" class="py-24 px-6 md:px-12 bg-bgMain">
+        <div class="max-w-7xl mx-auto">
+            <div class="fade-in mb-16">
+                <h2 class="text-sm tracking-widest uppercase text-textGray mb-2">02. Montaggio Video</h2>
+                <h3 class="text-3xl md:text-4xl font-medium text-textLight">Progetti curati da me</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="fade-in group">
+                    <div class="video-container rounded-sm mb-6 bg-gray-900 relative overflow-hidden">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/KwTSgLohpaw?si=cySdOG3EZ92N3aIn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-2xl font-medium mb-2 text-textLight">RACCONTARE UNA RIVOLTA - PROGETTO DI TESI</h4>
+                            <p class="text-textGray text-sm">Montaggio, Color Grading, Sound Design</p>
+                        </div>
+                        <span class="text-sm text-textGray">2026</span>
+                    </div>
+                </div>
+                <div class="fade-in group">
+                    <div class="video-container rounded-sm mb-6 bg-gray-900 relative overflow-hidden">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/OEIkRe0tgaA?si=woTYUWHrCKfO8vJf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-2xl font-medium mb-2 text-textLight">RAZIONA - Progetto per esame</h4>
+                            <p class="text-textGray text-sm">Montaggio, Effetti Visivi</p>
+                        </div>
+                        <span class="text-sm text-textGray">2022</span>
+                    </div>
+                </div>
+                <div class="fade-in group">
+                    <div class="video-container rounded-sm mb-6 bg-gray-900 relative overflow-hidden">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/Zej6olrM7LU?si=5u3EuPlttoVjyi-a" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-2xl font-medium mb-2 text-textLight">Trailer creato da zero</h4>
+                            <p class="text-textGray text-sm">Montaggio, Effetti Visivi, Color Grading</p>
+                        </div>
+                        <span class="text-sm text-textGray">2023</span>
+                    </div>
+                </div>
+                <div class="fade-in group">
+                    <div class="video-container rounded-sm mb-6 bg-gray-900 relative overflow-hidden">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/NpF8s6Grvlk?si=GLXCJXr_xDOlGPr8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-2xl font-medium mb-2 text-textLight">Progetto d'esame di Modellazione 3D</h4>
+                            <p class="text-textGray text-sm">After Effects, 3D Modeling</p>
+                        </div>
+                        <span class="text-sm text-textGray">2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cortometraggi" class="py-24 px-6 md:px-12 bg-bgSection">
+        <div class="max-w-7xl mx-auto">
+            <div class="fade-in mb-16">
+                <h2 class="text-sm tracking-widest uppercase text-textGray mb-2">03. Cortometraggi</h2>
+                <h3 class="text-3xl md:text-4xl font-medium text-textLight">Altre collaborazioni sul set</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="fade-in group">
+                    <div class="video-container rounded-sm mb-6 overflow-hidden bg-gray-900">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/AUAzy-t7Or4?si=TNbhu-zssz9UMrlk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-xl font-medium mb-1 text-textLight">Page Up</h4>
+                    <p class="text-sm text-textGray">Ruoli misti</p>
+                </div>
+                <div class="fade-in group">
+                    <div class="video-container rounded-sm mb-6 overflow-hidden bg-gray-900">
+                        <img src="https://placehold.co/800x450/1a1a1a/4d4d4d?text=Locandina+Corto+2" alt="Cortometraggio 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <h4 class="text-xl font-medium mb-1 text-textLight">Work in Progress</h4>
+                    <p class="text-sm text-textGray">In corso di realizzazione</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fotografia" class="py-24 px-6 md:px-12 bg-bgMain">
+        <div class="max-w-7xl mx-auto">
+            <div class="fade-in mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <h2 class="text-sm tracking-widest uppercase text-textGray mb-2">04. Fotografia</h2>
+                    <h3 class="text-3xl md:text-4xl font-medium text-textLight">Galleria Progetti</h3>
+                </div>
+
+                <div class="flex space-x-6 overflow-x-auto pb-2 text-sm font-medium">
+                    <button class="filter-btn text-textLight border-b border-textLight transition-colors pb-1 whitespace-nowrap" data-filter="all">Tutti</button>
+                    <button class="filter-btn text-textGray hover:text-textLight transition-colors pb-1 whitespace-nowrap" data-filter="liminal">Liminal Spaces</button>
+                    <button class="filter-btn text-textGray hover:text-textLight transition-colors pb-1 whitespace-nowrap" data-filter="abbandonati">Luoghi Abbandonati</button>
+                    <button class="filter-btn text-textGray hover:text-textLight transition-colors pb-1 whitespace-nowrap" data-filter="wip">Work in Progress</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="gallery-grid">
+                <div class="gallery-item fade-in flex flex-col bg-cardBg rounded-sm border border-gray-900/50 overflow-hidden" data-category="liminal">
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Liminal+1+ALTA" data-fancybox="liminal-1" class="overflow-hidden block relative group aspect-[4/5]">
+                        <img src="https://placehold.co/600x800/1a1a1a/4d4d4d?text=Liminal+1+Copertina" alt="Liminal 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cursor-pointer">
+                    </a>
+
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Liminal+2+Nascosta" data-fancybox="liminal-1" class="hidden"></a>
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Liminal+3+Nascosta" data-fancybox="liminal-1" class="hidden"></a>
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Liminal+4+Nascosta" data-fancybox="liminal-1" class="hidden"></a>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-base font-semibold text-textLight mb-1">Liminal Spaces</h4>
+                            <p class="text-xs text-textGray mb-4">Parte 1 (4 Foto)</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-3 flex justify-between items-center text-[11px] text-textGray uppercase tracking-wider">
+                            <span>Bari (Notte)</span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in flex flex-col bg-cardBg rounded-sm border border-gray-900/50 overflow-hidden" data-category="liminal">
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Liminal+5+ALTA" data-fancybox="liminal-2" class="overflow-hidden block relative group aspect-[4/5]">
+                        <img src="https://placehold.co/600x800/1a1a1a/4d4d4d?text=Liminal+5+Copertina" alt="Liminal 5" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cursor-pointer">
+                    </a>
+
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Liminal+6+Nascosta" data-fancybox="liminal-2" class="hidden"></a>
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Liminal+7+Nascosta" data-fancybox="liminal-2" class="hidden"></a>
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Liminal+8+Nascosta" data-fancybox="liminal-2" class="hidden"></a>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-base font-semibold text-textLight mb-1">Liminal Spaces</h4>
+                            <p class="text-xs text-textGray mb-4">Parte 2 (4 Foto)</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-3 flex justify-between items-center text-[11px] text-textGray uppercase tracking-wider">
+                            <span>Bari (Notte)</span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in flex flex-col bg-cardBg rounded-sm border border-gray-900/50 overflow-hidden" data-category="abbandonati">
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Abbandonati+1+ALTA" data-fancybox="abbandonati-1" class="overflow-hidden block relative group aspect-[4/5]">
+                        <img src="https://placehold.co/600x800/1a1a1a/4d4d4d?text=Abbandonati+1+Copertina" alt="Abbandonati 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cursor-pointer">
+                    </a>
+
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Abbandonati+2+Nascosta" data-fancybox="abbandonati-1" class="hidden"></a>
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Abbandonati+3+Nascosta" data-fancybox="abbandonati-1" class="hidden"></a>
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Abbandonati+4+Nascosta" data-fancybox="abbandonati-1" class="hidden"></a>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-base font-semibold text-textLight mb-1">Luoghi Abbandonati</h4>
+                            <p class="text-xs text-textGray mb-4">Parte 1 (4 Foto) - In coll. con un amico</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-3 flex justify-between items-center text-[11px] text-textGray uppercase tracking-wider">
+                            <span>Ceglie / Massafra</span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in flex flex-col bg-cardBg rounded-sm border border-gray-900/50 overflow-hidden" data-category="abbandonati">
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Abbandonati+5+ALTA" data-fancybox="abbandonati-2" class="overflow-hidden block relative group aspect-[4/5]">
+                        <img src="https://placehold.co/600x800/1a1a1a/4d4d4d?text=Abbandonati+5+Copertina" alt="Abbandonati 5" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cursor-pointer">
+                    </a>
+
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Abbandonati+6+Nascosta" data-fancybox="abbandonati-2" class="hidden"></a>
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Abbandonati+7+Nascosta" data-fancybox="abbandonati-2" class="hidden"></a>
+                    <a href="https://placehold.co/1200x1600/1a1a1a/4d4d4d?text=Abbandonati+8+Nascosta" data-fancybox="abbandonati-2" class="hidden"></a>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-base font-semibold text-textLight mb-1">Luoghi Abbandonati</h4>
+                            <p class="text-xs text-textGray mb-4">Parte 2 (4 Foto) - In coll. con un amico</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-3 flex justify-between items-center text-[11px] text-textGray uppercase tracking-wider">
+                            <span>Ceglie / Massafra</span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in flex flex-col bg-cardBg rounded-sm border border-gray-900/50 overflow-hidden" data-category="wip">
+                    <div class="overflow-hidden relative flex flex-col items-center justify-center bg-gray-900/40 p-6 text-center aspect-[4/5]">
+                        <svg class="w-10 h-10 text-textGray mb-4 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path></svg>
+                        <span class="text-textGray text-sm font-medium tracking-widest uppercase opacity-70">Work in Progress</span>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-base font-semibold text-textLight mb-1">Progetto Segreto</h4>
+                            <p class="text-xs text-textGray mb-4">Fase di progettazione</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-3 flex justify-between items-center text-[11px] text-textGray uppercase tracking-wider">
+                            <span>Da Definire</span>
+                            <span>2026/2027</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contatti" class="py-32 px-6 md:px-12 bg-bgSection">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h2 class="text-sm tracking-widest uppercase text-textGray mb-4">05. Contatti</h2>
+            <h3 class="text-4xl md:text-6xl font-medium mb-8 text-textLight">Vuoi raccontare una storia?</h3>
+            <p class="text-lg text-textGray mb-12 max-w-2xl mx-auto">
+                Sono sempre alla ricerca di nuovi progetti stimolanti e collaborazioni creative. Sentiti libero di scrivermi per discutere di un'idea o anche solo per salutarmi.
+            </p>
+            <a href="mailto:tuamail@email.com" class="inline-block px-8 py-4 bg-white text-black rounded-full font-medium hover:bg-gray-200 transition-colors mb-16">
+                Mettiamoci in contatto
+            </a>
+            <div class="flex justify-center space-x-8 mt-12 border-t border-gray-800 pt-12">
+                <a href="#" target="_blank" class="text-textGray hover:text-white transition-colors font-medium">LinkedIn</a>
+                <a href="#" target="_blank" class="text-textGray hover:text-white transition-colors font-medium">GitHub</a>
+                <a href="#" target="_blank" class="text-textGray hover:text-white transition-colors font-medium">Instagram</a>
+                <a href="#" target="_blank" class="text-textGray hover:text-white transition-colors font-medium">Vimeo</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-sm text-textGray bg-bgMain px-6 border-t border-gray-900">
+        <p>&copy; 2026 Giorgio De Francesco. Tutti i diritti riservati.</p>
+    </footer>
+
+    <script>
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'border-transparent');
+                navbar.classList.add('bg-bgMain/95', 'backdrop-blur-md', 'border-gray-900', 'shadow-sm');
+            } else {
+                navbar.classList.add('bg-transparent', 'border-transparent');
+                navbar.classList.remove('bg-bgMain/95', 'backdrop-blur-md', 'border-gray-900', 'shadow-sm');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            }
+        }
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('text-textLight', 'border-b', 'border-textLight');
+                    b.classList.add('text-textGray');
+                });
+                btn.classList.remove('text-textGray');
+                btn.classList.add('text-textLight', 'border-b', 'border-textLight');
+
+                const filterValue = btn.getAttribute('data-filter');
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'flex';
+                        item.classList.remove('visible');
+                        setTimeout(() => item.classList.add('visible'), 50);
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script>
+        Fancybox.bind("[data-fancybox]", {
+            hideScrollbar: false,
+        });
+    </script>
+</body>
+</html>
